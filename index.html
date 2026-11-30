@@ -1,0 +1,1133 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Superstar'S Shop</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7ff;
+            color: #172b4d;
+        }
+
+        /* ==========================
+           ENCABEZADO
+        ========================== */
+
+        header {
+            background: linear-gradient(135deg, #061a40, #123d75, #1f5fa8);
+            color: white;
+            padding: 25px 50px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #9bc9ff;
+        }
+
+
+        /* ==========================
+           PORTADA
+        ========================== */
+
+        .hero {
+            min-height: 480px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(7, 29, 67, 0.82),
+                    rgba(20, 73, 135, 0.82)
+                ),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 15px;
+
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .boton {
+            display: inline-block;
+
+            background: white;
+            color: #123d75;
+
+            padding: 14px 30px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #9bc9ff;
+            color: #061a40;
+            transform: scale(1.05);
+        }
+
+
+        /* ==========================
+           CATEGORÍAS
+        ========================== */
+
+        .categorias {
+            background: white;
+
+            padding: 50px 30px;
+
+            text-align: center;
+        }
+
+        .categorias h2 {
+            color: #123d75;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .categorias p {
+            color: #61708a;
+            margin-bottom: 30px;
+        }
+
+        .botones-categoria {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .botones-categoria a {
+            background: #123d75;
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 25px;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .botones-categoria a:hover {
+            background: #1f5fa8;
+            transform: translateY(-3px);
+        }
+
+
+        /* ==========================
+           PRODUCTOS
+        ========================== */
+
+        .productos {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .productos h2 {
+            font-size: 35px;
+            color: #0d315f;
+            margin-bottom: 10px;
+        }
+
+        .productos-intro {
+            color: #61708a;
+            margin-bottom: 40px;
+        }
+
+
+        /* ==========================
+           CATEGORÍA INDIVIDUAL
+        ========================== */
+
+        .categoria {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+        }
+
+        .categoria h3 {
+            color: #123d75;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .categoria-descripcion {
+            color: #6b7890;
+            margin-bottom: 30px;
+        }
+
+
+        /* ==========================
+           TARJETAS
+        ========================== */
+
+        .contenedor-productos {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 30px;
+        }
+
+        .producto {
+            background: white;
+
+            width: 280px;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 25px rgba(18, 61, 117, 0.15);
+
+            transition: 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-10px);
+
+            box-shadow:
+                0 15px 35px rgba(18, 61, 117, 0.25);
+        }
+
+        .producto img {
+            width: 100%;
+            height: 280px;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+        .producto-info {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .producto h4 {
+            color: #123d75;
+            margin-bottom: 8px;
+            font-size: 21px;
+        }
+
+        .producto p {
+            color: #6b7890;
+
+            margin-bottom: 15px;
+
+            line-height: 1.5;
+        }
+
+        .precio {
+            color: #0b4f91;
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .comprar {
+            width: 100%;
+
+            border: none;
+
+            padding: 12px;
+
+            border-radius: 25px;
+
+            background: #123d75;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .comprar:hover {
+            background: #1f5fa8;
+            transform: scale(1.03);
+        }
+
+
+        /* ==========================
+           SOBRE NOSOTROS
+        ========================== */
+
+        .nosotros {
+            background:
+                linear-gradient(
+                    135deg,
+                    #0a2854,
+                    #164c8c
+                );
+
+            color: white;
+
+            padding: 60px 30px;
+
+            text-align: center;
+        }
+
+        .nosotros h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .nosotros p {
+            max-width: 700px;
+
+            margin: auto;
+
+            line-height: 1.8;
+
+            font-size: 17px;
+        }
+
+
+        /* ==========================
+           CONTACTO
+        ========================== */
+
+        .contacto {
+            padding: 60px 30px;
+
+            text-align: center;
+
+            background: white;
+        }
+
+        .contacto h2 {
+            color: #123d75;
+
+            font-size: 32px;
+
+            margin-bottom: 20px;
+        }
+
+        .contacto p {
+            margin: 10px;
+
+            color: #61708a;
+        }
+
+        .contacto a {
+            color: #0b4f91;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+
+        /* ==========================
+           PIE DE PÁGINA
+        ========================== */
+
+        footer {
+            background: #061a40;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 22px;
+
+            font-size: 14px;
+        }
+
+
+        /* ==========================
+           CELULAR
+        ========================== */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 20px;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .productos {
+                padding: 45px 20px;
+            }
+
+            .producto {
+                width: 100%;
+                max-width: 320px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================
+     ENCABEZADO
+========================== -->
+
+<header>
+
+    <div class="logo">
+        ⭐ Superstar'S Shop
+    </div>
+
+    <nav>
+
+        <a href="#inicio">
+            Inicio
+        </a>
+
+        <a href="#productos">
+            Productos
+        </a>
+
+        <a href="#nosotros">
+            Nosotros
+        </a>
+
+        <a href="#contacto">
+            Contacto
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ==========================
+     PORTADA
+========================== -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <h1>
+            Superstar'S Shop
+        </h1>
+
+        <p>
+            Tu estilo, tu esencia, tu momento. 💙
+        </p>
+
+        <a href="#productos" class="boton">
+            VER PRODUCTOS
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================
+     CATEGORÍAS
+========================== -->
+
+<section class="categorias">
+
+    <h2>
+        ✨ Descubre nuestra tienda ✨
+    </h2>
+
+    <p>
+        Encuentra tu estilo favorito en Superstar'S Shop.
+    </p>
+
+
+    <div class="botones-categoria">
+
+        <a href="#camisas">
+            👕 Camisas
+        </a>
+
+        <a href="#pantalones">
+            👖 Pantalones
+        </a>
+
+        <a href="#zapatos">
+            👟 Zapatos
+        </a>
+
+        <a href="#accesorios">
+            👜 Accesorios
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================
+     PRODUCTOS
+========================== -->
+
+<section class="productos" id="productos">
+
+    <h2>
+        🛍️ Nuestra colección
+    </h2>
+
+    <p class="productos-intro">
+        Explora nuestras diferentes categorías y encuentra tus favoritos.
+    </p>
+
+
+
+    <!-- ==========================
+         CAMISAS
+    ========================== -->
+
+    <div class="categoria" id="camisas">
+
+        <h3>
+            👕 Camisas
+        </h3>
+
+        <p class="categoria-descripcion">
+            Diferentes estilos para combinar con tu personalidad.
+        </p>
+
+
+        <div class="contenedor-productos">
+
+
+            <!-- CAMISA 1 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+                    alt="Camiseta blanca"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Camiseta Superstar
+                    </h4>
+
+                    <p>
+                        Camiseta básica y cómoda para cualquier ocasión.
+                    </p>
+
+                    <div class="precio">
+                        Q120.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CAMISA 2 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=600&q=80"
+                    alt="Camisa"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Camisa Classic
+                    </h4>
+
+                    <p>
+                        Un diseño sencillo, elegante y moderno.
+                    </p>
+
+                    <div class="precio">
+                        Q150.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CAMISA 3 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=600&q=80"
+                    alt="Camiseta oversize"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Oversize Superstar
+                    </h4>
+
+                    <p>
+                        Un estilo oversize perfecto para un look casual.
+                    </p>
+
+                    <div class="precio">
+                        Q180.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================
+         PANTALONES
+    ========================== -->
+
+    <div class="categoria" id="pantalones">
+
+        <h3>
+            👖 Pantalones
+        </h3>
+
+        <p class="categoria-descripcion">
+            Diseños cómodos y modernos para combinar con todo.
+        </p>
+
+
+        <div class="contenedor-productos">
+
+
+            <!-- PANTALÓN 1 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80"
+                    alt="Jeans"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Jeans Classic
+                    </h4>
+
+                    <p>
+                        Jeans clásicos y fáciles de combinar.
+                    </p>
+
+                    <div class="precio">
+                        Q250.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PANTALÓN 2 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80"
+                    alt="Pantalón cargo"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Cargo Superstar
+                    </h4>
+
+                    <p>
+                        Pantalón cargo con estilo urbano.
+                    </p>
+
+                    <div class="precio">
+                        Q280.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PANTALÓN 3 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80"
+                    alt="Pantalón moderno"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Wide Leg
+                    </h4>
+
+                    <p>
+                        Diseño moderno y cómodo para tu día a día.
+                    </p>
+
+                    <div class="precio">
+                        Q300.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================
+         ZAPATOS
+    ========================== -->
+
+    <div class="categoria" id="zapatos">
+
+        <h3>
+            👟 Zapatos
+        </h3>
+
+        <p class="categoria-descripcion">
+            Completa tu outfit con nuestros estilos favoritos.
+        </p>
+
+
+        <div class="contenedor-productos">
+
+
+            <!-- ZAPATO 1 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+                    alt="Tenis"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Superstar Sneakers
+                    </h4>
+
+                    <p>
+                        Tenis modernos para todos los días.
+                    </p>
+
+                    <div class="precio">
+                        Q350.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ZAPATO 2 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80"
+                    alt="Zapatos urbanos"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Urban Shoes
+                    </h4>
+
+                    <p>
+                        Diseño urbano, cómodo y moderno.
+                    </p>
+
+                    <div class="precio">
+                        Q320.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ZAPATO 3 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=600&q=80"
+                    alt="Sneakers"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Classic Sneakers
+                    </h4>
+
+                    <p>
+                        Un clásico que combina con cualquier outfit.
+                    </p>
+
+                    <div class="precio">
+                        Q380.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================
+         ACCESORIOS
+    ========================== -->
+
+    <div class="categoria" id="accesorios">
+
+        <h3>
+            👜 Accesorios
+        </h3>
+
+        <p class="categoria-descripcion">
+            Los pequeños detalles hacen la diferencia.
+        </p>
+
+
+        <div class="contenedor-productos">
+
+
+            <!-- ACCESORIO 1 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80"
+                    alt="Gorra"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Gorra Superstar
+                    </h4>
+
+                    <p>
+                        El accesorio perfecto para completar tu estilo.
+                    </p>
+
+                    <div class="precio">
+                        Q90.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ACCESORIO 2 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+                    alt="Bolsa"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Bolsa Superstar
+                    </h4>
+
+                    <p>
+                        Práctica, bonita y fácil de combinar.
+                    </p>
+
+                    <div class="precio">
+                        Q180.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ACCESORIO 3 -->
+
+            <div class="producto">
+
+                <img
+                    src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80"
+                    alt="Accesorios"
+                >
+
+                <div class="producto-info">
+
+                    <h4>
+                        Accesorios Chic
+                    </h4>
+
+                    <p>
+                        Detalles para darle el toque final a tu outfit.
+                    </p>
+
+                    <div class="precio">
+                        Q100.00
+                    </div>
+
+                    <button class="comprar">
+                        Comprar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================
+     SOBRE NOSOTROS
+========================== -->
+
+<section class="nosotros" id="nosotros">
+
+    <h2>
+        💙 Sobre Superstar'S Shop
+    </h2>
+
+    <p>
+
+        En Superstar'S Shop creemos que la ropa es una forma
+        de expresar quién eres.
+
+        Creamos un espacio donde puedas encontrar prendas
+        y accesorios que representen tu estilo, tu personalidad
+        y tu esencia.
+
+        <br><br>
+
+        ¡Gracias por formar parte de Superstar'S Shop!
+
+    </p>
+
+</section>
+
+
+
+<!-- ==========================
+     CONTACTO
+========================== -->
+
+<section class="contacto" id="contacto">
+
+    <h2>
+        📩 Contáctanos
+    </h2>
+
+    <p>
+        ¿Tienes alguna pregunta? ¡Escríbenos!
+    </p>
+
+    <p>
+        Instagram:
+        <a href="#">
+            @superstarshop
+        </a>
+    </p>
+
+    <p>
+        WhatsApp:
+        <a href="#">
+            +502 0000-0000
+        </a>
+    </p>
+
+</section>
+
+
+
+<!-- ==========================
+     PIE DE PÁGINA
+========================== -->
+
+<footer>
+
+    © 2026 Superstar'S Shop
+    <br>
+    Todos los derechos reservados ⭐
+
+</footer>
+
+
+</body>
+
+</html>
+```
